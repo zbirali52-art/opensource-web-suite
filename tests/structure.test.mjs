@@ -45,8 +45,7 @@ test("html entry has title and meta description", () => {
   const layoutPath = path.join(ROOT, "src/app/layout.tsx");
   const extra = fs.existsSync(layoutPath) ? read(layoutPath) : "";
   if (!htmlFiles.length && !extra) return; // library repos: covered by other tests
-  const hay = htmlFiles.map((p) => read(p)).join("
-") + extra;
+  const hay = htmlFiles.map((p) => read(p)).join("\n") + extra;
   assert.match(hay, /<title[^>]*>[^<]+<\/title>|title\s*:/i, "expected a page title");
   assert.match(hay, /name=["']description["']|property=["']og:description["']|description\s*:/i, "expected a meta description");
 });
