@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenSuite — Zero-Dependency Developer Micro-Libraries & Web Components</title>
+  <meta name="description" content="Production-ready, drop-in alternatives to Wix Bookings, Typeform, Shopify, WordPress, and Eventbrite with zero external dependencies.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%3E<text y=%2226%22 font-size=%2226%22>⚡</text></svg>">
+
+  <!-- Embedded Luxury Design System (Zero External CDN Dependencies) -->
+  <style>
+    /* ==========================================================================
+       THEME TOKENS & SYSTEM VARIABLES
+       ========================================================================== */
+    :root, [data-theme="obsidian"] {
+      --bg-base: #03050c;
+      --bg-surface: #0a0e1c;
+      --bg-card: rgba(15, 23, 42, 0.75);
+      --bg-input: #0f172a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-highlight: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      --accent-primary: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --accent-emerald: #10b981;
+      --accent-purple: #a855f7;
+      --accent-pink: #ec4899;
+      --accent-cyan: #06b6d4;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow-luxury: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px var(--accent-glow);
+    }
+
+    [data-theme="midnight"] {
+      --bg-base: #020817;
+      --bg-surface: #09132b;
+      --bg-card: rgba(13, 27, 62, 0.75);
+      --bg-input: #0f2347;
+      --border-subtle: rgba(56, 189, 248, 0.12);
+      --border-highlight: rgba(56, 189, 248, 0.25);
+      --text-main: #f0f9ff;
+      --text-muted: #93c5fd;
+      --text-faint: #60a5fa;
+      --accent-primary: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.3);
+    }
+
+    [data-theme="emerald"] {
+      --bg-base: #02120b;
+      --bg-surface: #062417;
+      --bg-card: rgba(6, 36, 23, 0.75);
+      --bg-input: #083321;
+      --border-subtle: rgba(16, 185, 129, 0.15);
+      --border-highlight: rgba(16, 185, 129, 0.3);
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --text-faint: #6ee7b7;
+      --accent-primary: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.3);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-input: #f1f5f9;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --border-highlight: rgba(0, 0, 0, 0.16);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #94a3b8;
+      --accent-primary: #4f46e5;
+      --accent-glow: rgba(79, 70, 229, 0.15);
+      --shadow-luxury: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLING
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    a:hover {
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Ambient background radial glow */
+    .ambient-glow {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 5, 12, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.3s;
+    }
+    [data-theme="light"] header.site-header {
+      background: rgba(248, 250, 252, 0.85);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .logo-version {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    nav.site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-main);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Theme Switcher Segmented Control */
+    .theme-segmented {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .theme-btn:hover {
+      color: var(--text-main);
+    }
+    .theme-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: var(--accent-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span.gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-cyan) 50%, var(--accent-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.hero-subtitle {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .metric-grid {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      min-width: 160px;
+    }
+    .metric-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Quick Install Box */
+    .quickstart-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-highlight);
+      border-radius: var(--radius-lg);
+      padding: 8px 12px 8px 18px;
+      box-shadow: var(--shadow-luxury);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quickstart-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quickstart-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .quickstart-tab.active {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quickstart-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--accent-emerald);
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: left;
+      flex: 1;
+      padding: 4px 8px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      shrink: 0;
+    }
+    .btn-copy:hover {
+      filter: brightness(1.15);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       PLAYGROUND STAGE & COMPONENT CONTROLS
+       ========================================================================== */
+    .playground-section {
+      position: relative;
+      z-index: 1;
+      padding: 40px 0 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Stage Navigation Tabs */
+    .stage-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .stage-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .stage-tab-btn:hover {
+      border-color: var(--border-highlight);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+    .stage-tab-btn.active {
+      background: var(--bg-card);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .stage-tab-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Component Host Card */
+    .component-stage-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-luxury);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .component-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .comp-title-area h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .comp-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-primary);
+      font-family: monospace;
+    }
+    .comp-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Knobs & Controls Bar */
+    .stage-knobs {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .knob-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .knob-select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .knob-select:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .knob-btn {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .knob-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* Live Component Container Viewport */
+    .component-viewport {
+      min-height: 480px;
+      border-radius: var(--radius-md);
+      position: relative;
+    }
+
+    .component-pane {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .component-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       REAL-TIME EVENT LOG INSPECTOR
+       ========================================================================== */
+    .inspector-card {
+      background: #050813;
+      border: 1px solid var(--border-highlight);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+      margin-bottom: 60px;
+    }
+    [data-theme="light"] .inspector-card {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .inspector-header {
+      background: #090e1f;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .inspector-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    .inspector-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inspector-count {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-family: monospace;
+    }
+
+    .btn-clear-log {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-clear-log:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .event-log-stream {
+      height: 280px;
+      overflow-y: auto;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-log-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-primary);
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .event-time {
+      color: #64748b;
+      font-size: 0.75rem;
+      shrink: 0;
+    }
+
+    .event-badge {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      shrink: 0;
+    }
+    .badge-book { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+    .badge-forms { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+    .badge-store { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge-blog { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .badge-events { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+
+    .event-name {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .event-detail-snippet {
+      color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       CODE SNIPPETS & API REFERENCE TABLES
+       ========================================================================== */
+    .reference-section {
+      padding: 40px 0 80px;
+    }
+
+    .snippet-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .snippet-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .snippet-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .code-block-wrapper {
+      position: relative;
+      background: #090e1d;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    [data-theme="light"] .code-block-wrapper {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .code-lang-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-family: monospace;
+      text-transform: uppercase;
+    }
+
+    pre.code-content {
+      padding: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+
+    /* API Reference Table */
+    .api-table-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-luxury);
+    }
+
+    table.api-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    table.api-table th {
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    table.api-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    table.api-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.api-table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent-emerald);
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 0 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+  </style>
+
+  <!-- Load OpenSuite Standalone Bundle (Auto-registers all 5 custom elements) -->
+  <script src="dist/open-suite.js"></script>
+</head>
+<body>
+  <!-- Ambient background glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo-group">
+        <div class="logo-badge">⚡</div>
+        <div>
+          <span class="logo-text">OpenSuite</span>
+          <span class="logo-version">v1.0.0 Zero-Dep</span>
+        </div>
+      </a>
+
+      <nav class="site-nav">
+        <a href="#playground" class="nav-link active">Playground</a>
+        <a href="#event-inspector" class="nav-link">Event Inspector</a>
+        <a href="#snippets" class="nav-link">Code Snippets</a>
+        <a href="#api-reference" class="nav-link">API Tables</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="theme-segmented">
+          <button class="theme-btn active" data-set-theme="obsidian" onclick="setPlaygroundTheme('obsidian')">Obsidian</button>
+          <button class="theme-btn" data-set-theme="midnight" onclick="setPlaygroundTheme('midnight')">Midnight</button>
+          <button class="theme-btn" data-set-theme="emerald" onclick="setPlaygroundTheme('emerald')">Emerald</button>
+          <button class="theme-btn" data-set-theme="light" onclick="setPlaygroundTheme('light')">Light</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge-pill">
+        <span>⚡</span>
+        <span>100% Modern Web Standards • Zero External Dependencies</span>
+      </div>
+
+      <h1>
+        Drop-In Micro-Libraries.<br>
+        <span class="gradient-text">Zero Dependencies. Complete Freedom.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Production-ready, open-source custom web components designed as drop-in, zero-subscription
+        alternatives to Wix Bookings, Typeform, Shopify, WordPress, and Eventbrite.
+      </p>
+
+      <div class="metric-grid">
+        <div class="metric-item">
+          <span class="metric-val">0</span>
+          <span class="metric-label">Dependencies</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">5</span>
+          <span class="metric-label">Web Components</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">100%</span>
+          <span class="metric-label">Native Web APIs</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">Dual</span>
+          <span class="metric-label">ESM / CJS / UMD</span>
+        </div>
+      </div>
+
+      <!-- Quick Install Box -->
+      <div class="quickstart-box">
+        <div class="quickstart-tabs">
+          <button class="quickstart-tab active" onclick="switchQuickstart('cdn')">CDN Tag</button>
+          <button class="quickstart-tab" onclick="switchQuickstart('npm')">npm</button>
+        </div>
+        <code class="quickstart-code" id="quickstart-code-display">&lt;script src="dist/open-suite.js"&gt;&lt;/script&gt;</code>
+        <button class="btn-copy" onclick="copyQuickstartCode()">
+          <span id="copy-quickstart-text">Copy</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Playground Stage -->
+  <section class="playground-section" id="playground">
+    <div class="container">
+      <div class="section-header">
+        <h2>Interactive Live Playground</h2>
+        <p>Interact with live instances of each component below. Switch themes, mutate attributes in real-time, and watch live CustomEvents dispatch.</p>
+      </div>
+
+      <!-- Stage Selector Tabs -->
+      <div class="stage-tabs">
+        <button class="stage-tab-btn active" data-comp="book" onclick="selectComponentTab('book')">
+          <span class="stage-tab-icon">📅</span>
+          <span>OpenBook (<span style="font-family: monospace;">&lt;open-book&gt;</span>)</span>
+        </button>
+        <button class="stage-tab-btn" data-comp="forms" onclick="selectComponentTab('forms')">
+          <span class="stage-tab-icon">📋</span>
+          <span>OpenForms (<span style="font-family: monospace;">&lt;open-forms&gt;</span>)</span>
+        </button>
+        <button class="stage-tab-btn" data-comp="store" onclick="selectComponentTab('store')">
+          <span class="stage-tab-icon">🛍️</span>
+          <span>OpenStore (<span style="font-family: monospace;">&lt;open-store&gt;</span>)</span>
+        </button>
+        <button class="stage-tab-btn" data-comp="blog" onclick="selectComponentTab('blog')">
+          <span class="stage-tab-icon">📰</span>
+          <span>OpenBlog (<span style="font-family: monospace;">&lt;open-blog&gt;</span>)</span>
+        </button>
+        <button class="stage-tab-btn" data-comp="events" onclick="selectComponentTab('events')">
+          <span class="stage-tab-icon">🎟️</span>
+          <span>OpenEvents (<span style="font-family: monospace;">&lt;open-events&gt;</span>)</span>
+        </button>
+      </div>
+
+      <!-- Component Stage Wrapper -->
+      <div class="component-stage-wrapper">
+        <div class="component-stage-header">
+          <div class="comp-title-area">
+            <h3 id="current-comp-title">
+              <span>OpenBook Scheduling Widget</span>
+              <span class="comp-tag">&lt;open-book&gt;</span>
+            </h3>
+            <p class="comp-desc" id="current-comp-desc">Service selection, available slot stepping, timezone awareness, Google Calendar & RFC 5545 .ics export.</p>
+          </div>
+
+          <!-- Dynamic Control Knobs Bar -->
+          <div class="stage-knobs" id="stage-knobs-area">
+            <!-- Dynamically populated per component -->
+          </div>
+        </div>
+
+        <!-- Live Viewport Panes -->
+        <div class="component-viewport">
+          <!-- Pane 1: OpenBook -->
+          <div class="component-pane active" id="pane-book">
+            <open-book id="live-open-book" currency="$" timezone="UTC" start-hour="9" end-hour="17" slot-interval="30" buffer="10"></open-book>
+          </div>
+
+          <!-- Pane 2: OpenForms -->
+          <div class="component-pane" id="pane-forms">
+            <open-forms id="live-open-forms" submission-mode="webhook" submission-url="/api/lead"></open-forms>
+          </div>
+
+          <!-- Pane 3: OpenStore -->
+          <div class="component-pane" id="pane-store">
+            <open-store id="live-open-store" currency="USD" whatsapp="+1234567890"></open-store>
+          </div>
+
+          <!-- Pane 4: OpenBlog -->
+          <div class="component-pane" id="pane-blog">
+            <open-blog id="live-open-blog"></open-blog>
+          </div>
+
+          <!-- Pane 5: OpenEvents -->
+          <div class="component-pane" id="pane-events">
+            <open-events id="live-open-events" event-title="Global Web Standards Summit 2028" event-date="2028-12-31T18:00:00Z" location="San Francisco, CA & Virtual"></open-events>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live CustomEvent Log Inspector -->
+      <div class="inspector-card" id="event-inspector">
+        <div class="inspector-header">
+          <div class="inspector-title">
+            <div class="pulse-dot"></div>
+            <span>Live CustomEvent Log Inspector (Bubbling & Composed)</span>
+          </div>
+          <div class="inspector-actions">
+            <span class="inspector-count" id="event-count-badge">0 events logged</span>
+            <button class="btn-clear-log" onclick="clearEventLog()">Clear Log</button>
+          </div>
+        </div>
+
+        <div class="event-log-stream" id="event-log-stream">
+          <div class="event-log-entry" style="border-left-color: #64748b;">
+            <span class="event-time">[Inspector Ready]</span>
+            <span class="event-badge" style="background: rgba(148, 163, 184, 0.2); color: #94a3b8;">SYSTEM</span>
+            <span class="event-name">Event listener attached</span>
+            <span class="event-detail-snippet">Listening for open-book:*, open-forms:*, open-store:*, open-blog:*, open-events:*</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-Click Code Snippets Section -->
+  <section class="reference-section" id="snippets">
+    <div class="container">
+      <div class="section-header">
+        <h2>1-Click Copyable Code Snippets</h2>
+        <p>Integrate any of the 5 components into your stack in seconds. Choose your integration flavor below.</p>
+      </div>
+
+      <div class="snippet-tabs">
+        <button class="snippet-tab-btn active" onclick="switchSnippet('book')">OpenBook</button>
+        <button class="snippet-tab-btn" onclick="switchSnippet('forms')">OpenForms</button>
+        <button class="snippet-tab-btn" onclick="switchSnippet('store')">OpenStore</button>
+        <button class="snippet-tab-btn" onclick="switchSnippet('blog')">OpenBlog</button>
+        <button class="snippet-tab-btn" onclick="switchSnippet('events')">OpenEvents</button>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span class="code-lang-label" id="snippet-lang-label">HTML Drop-In</span>
+          <button class="btn-copy" onclick="copySnippetCode()">
+            <span id="copy-snippet-text">Copy Snippet</span>
+          </button>
+        </div>
+        <pre class="code-content"><code id="snippet-code-display">&lt;!-- Drop-in OpenBook scheduling widget --&gt;
+&lt;script src="dist/open-suite.js"&gt;&lt;/script&gt;
+
+&lt;open-book 
+  currency="$" 
+  timezone="America/New_York" 
+  start-hour="9" 
+  end-hour="17" 
+  slot-interval="30"&gt;
+&lt;/open-book&gt;
+
+&lt;script&gt;
+  const book = document.querySelector('open-book');
+  book.addEventListener('open-book:submit', (event) =&gt; {
+    console.log('Confirmed Booking ID:', event.detail.bookingId);
+    console.log('Google Calendar Link:', event.detail.googleCalendarUrl);
+  });
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full API Reference Tables -->
+  <section class="reference-section" id="api-reference">
+    <div class="container">
+      <div class="section-header">
+        <h2>Complete API Reference Tables</h2>
+        <p>Exhaustive attribute, method, and event specifications for all 5 custom web components.</p>
+      </div>
+
+      <div class="api-table-wrapper">
+        <table class="api-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Type</th>
+              <th>Name</th>
+              <th>Arguments / Signature</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;open-book&gt;</code></td>
+              <td>Attribute</td>
+              <td><code>services</code></td>
+              <td><code>string (JSON)</code></td>
+              <td>Array of services with <code>id, name, durationMinutes, priceCents</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-book&gt;</code></td>
+              <td>Attribute</td>
+              <td><code>timezone</code></td>
+              <td><code>string</code></td>
+              <td>Timezone identifier (e.g. <code>America/New_York</code>, <code>UTC</code>)</td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-book&gt;</code></td>
+              <td>Event</td>
+              <td><code>open-book:submit</code></td>
+              <td><code>event.detail</code></td>
+              <td>Fires on booking confirmation; contains <code>bookingId, details, googleCalendarUrl, icsContent</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-forms&gt;</code></td>
+              <td>Attribute</td>
+              <td><code>submission-mode</code></td>
+              <td><code>"netlify" | "webhook" | "whatsapp"</code></td>
+              <td>Sets the dispatch destination for serialized multi-step responses</td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-forms&gt;</code></td>
+              <td>Event</td>
+              <td><code>open-forms:step-change</code></td>
+              <td><code>event.detail</code></td>
+              <td>Dispatched on step advance; contains <code>currentStep, totalSteps, percentage</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-store&gt;</code></td>
+              <td>Method</td>
+              <td><code>addToCart(productId, qty)</code></td>
+              <td><code>(string, number) =&gt; void</code></td>
+              <td>Adds product to shopping cart with integer-cent price calculation</td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-store&gt;</code></td>
+              <td>Event</td>
+              <td><code>open-store:cart-update</code></td>
+              <td><code>event.detail</code></td>
+              <td>Dispatched when items/quantities change; contains <code>items, count, subtotalCents, totalCents</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-blog&gt;</code></td>
+              <td>Attribute</td>
+              <td><code>src</code></td>
+              <td><code>string (URL)</code></td>
+              <td>Remote endpoint to fetch static markdown articles or JSON manifest</td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-blog&gt;</code></td>
+              <td>Event</td>
+              <td><code>open-blog:search-change</code></td>
+              <td><code>event.detail</code></td>
+              <td>Dispatched on debounced query; contains <code>query, resultsCount</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-events&gt;</code></td>
+              <td>Attribute</td>
+              <td><code>event-date</code></td>
+              <td><code>string (ISO 8601)</code></td>
+              <td>Target countdown date (e.g. <code>2028-12-31T18:00:00Z</code>)</td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-events&gt;</code></td>
+              <td>Event</td>
+              <td><code>open-events:countdown-tick</code></td>
+              <td><code>event.detail</code></td>
+              <td>Fired every 1000ms with <code>days, hours, minutes, seconds, expired</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;open-events&gt;</code></td>
+              <td>Event</td>
+              <td><code>open-events:rsvp-submit</code></td>
+              <td><code>event.detail</code></td>
+              <td>Fired on RSVP submission; contains <code>attendeeId, passData, passHtml</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#playground">Playground</a>
+        <a href="#event-inspector">Event Inspector</a>
+        <a href="#snippets">Code Snippets</a>
+        <a href="#api-reference">API Reference</a>
+        <a href="https://github.com/opensource-web-suite/open-suite" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p>OpenSuite is released under the permissive <a href="LICENSE">MIT License</a>. Zero runtime dependencies.</p>
+      <p style="margin-top: 8px; font-size: 0.8rem; color: var(--text-faint);">Built for developers who value speed, privacy, and full ownership.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Playground Controller Logic -->
+  <script>
+    // Theme Switcher Controller
+    function setPlaygroundTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-set-theme') === themeName);
+      });
+      logSystemEvent('Theme changed to ' + themeName);
+    }
+
+    // Quickstart Tab Controller
+    function switchQuickstart(mode) {
+      const display = document.getElementById('quickstart-code-display');
+      document.querySelectorAll('.quickstart-tab').forEach(t => t.classList.remove('active'));
+      if (mode === 'cdn') {
+        event.target.classList.add('active');
+        display.textContent = '<script src="dist/open-suite.js"><\/script>';
+      } else {
+        event.target.classList.add('active');
+        display.textContent = 'npm install open-suite';
+      }
+    }
+
+    function copyQuickstartCode() {
+      const text = document.getElementById('quickstart-code-display').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btnText = document.getElementById('copy-quickstart-text');
+        btnText.textContent = 'Copied! ✓';
+        setTimeout(() => { btnText.textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    // Component Stage Tab Controller
+    let currentComponent = 'book';
+    const compMeta = {
+      book: {
+        title: 'OpenBook Scheduling Widget',
+        tag: '<open-book>',
+        desc: 'Service selection, available slot stepping, timezone awareness, Google Calendar & RFC 5545 .ics export.',
+        knobs: [
+          { label: 'Currency', type: 'select', id: 'knob-book-currency', options: ['$', '€', '£', '₹'], default: '$' },
+          { label: 'Interval', type: 'select', id: 'knob-book-interval', options: ['15', '30', '45', '60'], default: '30' },
+          { label: 'Reset Form', type: 'button', id: 'knob-book-reset', action: () => document.getElementById('live-open-book').reset() }
+        ]
+      },
+      forms: {
+        title: 'OpenForms Multi-Step Lead Capture',
+        tag: '<open-forms>',
+        desc: 'Multi-step wizard state machine, accessible progress bar, dynamic conditional branching & file upload simulation.',
+        knobs: [
+          { label: 'Submission Mode', type: 'select', id: 'knob-forms-mode', options: ['webhook', 'netlify', 'whatsapp'], default: 'webhook' },
+          { label: 'Reset Wizard', type: 'button', id: 'knob-forms-reset', action: () => document.getElementById('live-open-forms').reset() }
+        ]
+      },
+      store: {
+        title: 'OpenStore E-Commerce Catalog & Cart',
+        tag: '<open-store>',
+        desc: 'Product catalog, integer-cent safe monetary math, coupon discounts, WhatsApp order link & Stripe payload generator.',
+        knobs: [
+          { label: 'Currency', type: 'select', id: 'knob-store-currency', options: ['USD', 'EUR', 'GBP', 'INR'], default: 'USD' },
+          { label: 'Apply SAVE20', type: 'button', id: 'knob-store-coupon', action: () => document.getElementById('live-open-store').applyCoupon('SAVE20') },
+          { label: 'Clear Cart', type: 'button', id: 'knob-store-clear', action: () => document.getElementById('live-open-store').clearCart() }
+        ]
+      },
+      blog: {
+        title: 'OpenBlog Static Markdown Engine',
+        tag: '<open-blog>',
+        desc: 'Zero-database GFM markdown parser, 250ms debounced live search with highlights, tag filters & Web Share triggers.',
+        knobs: [
+          { label: 'Filter Tag', type: 'select', id: 'knob-blog-tag', options: ['all', 'javascript', 'webcomponents', 'design'], default: 'all' },
+          { label: 'Back to List', type: 'button', id: 'knob-blog-back', action: () => document.getElementById('live-open-blog').backToList() }
+        ]
+      },
+      events: {
+        title: 'OpenEvents Real-Time Ticketing & RSVP',
+        tag: '<open-events>',
+        desc: 'Real-time countdown timer, multi-tier pricing, RSVP intake, Google/Apple calendar sync & SVG barcode pass.',
+        knobs: [
+          { label: 'Currency', type: 'select', id: 'knob-events-currency', options: ['USD', 'EUR', 'GBP'], default: 'USD' },
+          { label: 'Download .ICS', type: 'button', id: 'knob-events-ics', action: () => document.getElementById('live-open-events').downloadIcs() }
+        ]
+      }
+    };
+
+    function selectComponentTab(compKey) {
+      currentComponent = compKey;
+      document.querySelectorAll('.stage-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-comp') === compKey);
+      });
+      document.querySelectorAll('.component-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === `pane-${compKey}`);
+      });
+
+      const meta = compMeta[compKey];
+      document.getElementById('current-comp-title').innerHTML = `<span>${meta.title}</span> <span class="comp-tag">${meta.tag}</span>`;
+      document.getElementById('current-comp-desc').textContent = meta.desc;
+
+      renderKnobs(meta.knobs, compKey);
+      logSystemEvent(`Switched stage view to <open-${compKey}>`);
+    }
+
+    function renderKnobs(knobs, compKey) {
+      const container = document.getElementById('stage-knobs-area');
+      container.innerHTML = '';
+      knobs.forEach(knob => {
+        const item = document.createElement('div');
+        item.className = 'knob-item';
+        if (knob.type === 'select') {
+          item.innerHTML = `<label for="${knob.id}">${knob.label}:</label>
+            <select class="knob-select" id="${knob.id}">
+              ${knob.options.map(opt => `<option value="${opt}" ${opt === knob.default ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>`;
+          item.querySelector('select').addEventListener('change', (e) => {
+            handleKnobChange(compKey, knob.id, e.target.value);
+          });
+        } else if (knob.type === 'button') {
+          const btn = document.createElement('button');
+          btn.className = 'knob-btn';
+          btn.id = knob.id;
+          btn.textContent = knob.label;
+          btn.addEventListener('click', knob.action);
+          item.appendChild(btn);
+        }
+        container.appendChild(item);
+      });
+    }
+
+    function handleKnobChange(compKey, knobId, value) {
+      if (compKey === 'book' && knobId === 'knob-book-currency') {
+        document.getElementById('live-open-book').setAttribute('currency', value);
+      } else if (compKey === 'book' && knobId === 'knob-book-interval') {
+        document.getElementById('live-open-book').setAttribute('slot-interval', value);
+      } else if (compKey === 'forms' && knobId === 'knob-forms-mode') {
+        document.getElementById('live-open-forms').setAttribute('submission-mode', value);
+      } else if (compKey === 'store' && knobId === 'knob-store-currency') {
+        document.getElementById('live-open-store').setAttribute('currency', value);
+      } else if (compKey === 'blog' && knobId === 'knob-blog-tag') {
+        document.getElementById('live-open-blog').filterByTag(value);
+      } else if (compKey === 'events' && knobId === 'knob-events-currency') {
+        document.getElementById('live-open-events').setAttribute('currency', value);
+      }
+      logSystemEvent(`Knob changed: ${knobId} = ${value}`);
+    }
+
+    // Real-Time Event Log Inspector Controller
+    let eventCount = 0;
+    function logCustomEvent(eventName, detail) {
+      eventCount++;
+      document.getElementById('event-count-badge').textContent = `${eventCount} events logged`;
+      const stream = document.getElementById('event-log-stream');
+
+      const entry = document.createElement('div');
+      entry.className = 'event-log-entry';
+
+      let badgeClass = 'badge-book';
+      let compPrefix = 'BOOK';
+      if (eventName.startsWith('open-forms')) { badgeClass = 'badge-forms'; compPrefix = 'FORMS'; }
+      else if (eventName.startsWith('open-store')) { badgeClass = 'badge-store'; compPrefix = 'STORE'; }
+      else if (eventName.startsWith('open-blog')) { badgeClass = 'badge-blog'; compPrefix = 'BLOG'; }
+      else if (eventName.startsWith('open-events')) { badgeClass = 'badge-events'; compPrefix = 'EVENTS'; }
+
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+
+      entry.innerHTML = `
+        <span class="event-time">${timeStr}</span>
+        <span class="event-badge ${badgeClass}">${compPrefix}</span>
+        <span class="event-name">${eventName}</span>
+        <span class="event-detail-snippet">${JSON.stringify(detail || {})}</span>
+      `;
+
+      stream.insertBefore(entry, stream.firstChild);
+      // Keep max 50 entries
+      while (stream.children.length > 50) {
+        stream.removeChild(stream.lastChild);
+      }
+    }
+
+    function logSystemEvent(msg) {
+      const stream = document.getElementById('event-log-stream');
+      const entry = document.createElement('div');
+      entry.className = 'event-log-entry';
+      entry.style.borderLeftColor = '#64748b';
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      entry.innerHTML = `
+        <span class="event-time">${timeStr}</span>
+        <span class="event-badge" style="background: rgba(148, 163, 184, 0.2); color: #94a3b8;">SYSTEM</span>
+        <span class="event-name">${msg}</span>
+      `;
+      stream.insertBefore(entry, stream.firstChild);
+    }
+
+    function clearEventLog() {
+      document.getElementById('event-log-stream').innerHTML = '';
+      eventCount = 0;
+      document.getElementById('event-count-badge').textContent = '0 events logged';
+      logSystemEvent('Event log cleared');
+    }
+
+    // Attach global listeners for all 15 CustomEvents
+    const eventNames = [
+      'open-book:service-change', 'open-book:slot-change', 'open-book:submit',
+      'open-forms:step-change', 'open-forms:field-change', 'open-forms:submit',
+      'open-store:cart-update', 'open-store:coupon-applied', 'open-store:checkout',
+      'open-blog:post-select', 'open-blog:search-change', 'open-blog:tag-change',
+      'open-events:countdown-tick', 'open-events:tier-change', 'open-events:rsvp-submit'
+    ];
+
+    eventNames.forEach(evt => {
+      window.addEventListener(evt, (e) => {
+        logCustomEvent(evt, e.detail);
+      });
+    });
+
+    // Snippets Tabs Controller
+    const snippetData = {
+      book: {
+        lang: 'HTML Drop-In',
+        code: `<!-- OpenBook: Scheduling Widget -->
+<script src="dist/open-suite.js"><\/script>
+
+<open-book 
+  currency="$" 
+  timezone="America/New_York" 
+  start-hour="9" 
+  end-hour="17" 
+  slot-interval="30">
+</open-book>
+
+<script>
+  const book = document.querySelector('open-book');
+  book.addEventListener('open-book:submit', (event) => {
+    console.log('Confirmed Booking ID:', event.detail.bookingId);
+    console.log('Google Calendar Link:', event.detail.googleCalendarUrl);
+  });
+<\/script>`
+      },
+      forms: {
+        lang: 'HTML Drop-In',
+        code: `<!-- OpenForms: Multi-Step Lead Wizard -->
+<script src="dist/open-suite.js"><\/script>
+
+<open-forms 
+  submission-mode="webhook" 
+  submission-url="/api/lead">
+</open-forms>
+
+<script>
+  const forms = document.querySelector('open-forms');
+  forms.addEventListener('open-forms:submit', (event) => {
+    console.log('Form Submitted Data:', event.detail.formData);
+  });
+<\/script>`
+      },
+      store: {
+        lang: 'HTML Drop-In',
+        code: `<!-- OpenStore: E-Commerce Catalog & Cart -->
+<script src="dist/open-suite.js"><\/script>
+
+<open-store 
+  currency="USD" 
+  whatsapp="+1234567890">
+</open-store>
+
+<script>
+  const store = document.querySelector('open-store');
+  store.addEventListener('open-store:checkout', (event) => {
+    console.log('Order Reference:', event.detail.orderReference);
+    console.log('Total Cents:', event.detail.totalCents);
+  });
+<\/script>`
+      },
+      blog: {
+        lang: 'HTML Drop-In',
+        code: `<!-- OpenBlog: Static Markdown Engine -->
+<script src="dist/open-suite.js"><\/script>
+
+<open-blog></open-blog>
+
+<script>
+  const blog = document.querySelector('open-blog');
+  blog.addEventListener('open-blog:post-select', (event) => {
+    console.log('Opened Post Slug:', event.detail.slug);
+  });
+<\/script>`
+      },
+      events: {
+        lang: 'HTML Drop-In',
+        code: `<!-- OpenEvents: Real-Time Ticketing & RSVP -->
+<script src="dist/open-suite.js"><\/script>
+
+<open-events 
+  event-title="Global Web Standards Summit 2028" 
+  event-date="2028-12-31T18:00:00Z" 
+  location="San Francisco, CA & Virtual">
+</open-events>
+
+<script>
+  const events = document.querySelector('open-events');
+  events.addEventListener('open-events:rsvp-submit', (event) => {
+    console.log('Pass Generated for:', event.detail.attendeeId);
+  });
+<\/script>`
+      }
+    };
+
+    function switchSnippet(key) {
+      document.querySelectorAll('.snippet-tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      const data = snippetData[key];
+      document.getElementById('snippet-lang-label').textContent = data.lang;
+      document.getElementById('snippet-code-display').textContent = data.code;
+    }
+
+    function copySnippetCode() {
+      const code = document.getElementById('snippet-code-display').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btnText = document.getElementById('copy-snippet-text');
+        btnText.textContent = 'Copied! ✓';
+        setTimeout(() => { btnText.textContent = 'Copy Snippet'; }, 2000);
+      });
+    }
+
+    // Initialize Default Knobs on DOM Ready
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKnobs(compMeta.book.knobs, 'book');
+    });
+  </script>
+</body>
+</html>

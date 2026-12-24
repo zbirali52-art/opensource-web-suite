@@ -1,0 +1,88 @@
+{
+  "name": "open-suite",
+  "version": "1.0.0",
+  "description": "Production-ready, open-source web application suite of 5 zero-dependency developer micro-libraries and web components (OpenBook, OpenForms, OpenStore, OpenBlog, OpenEvents).",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "browser": "./dist/open-suite.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/open-suite.js"
+    },
+    "./book": {
+      "types": "./dist/open-book.d.ts",
+      "import": "./src/book/element.js",
+      "require": "./dist/open-book.js",
+      "default": "./dist/open-book.js"
+    },
+    "./forms": {
+      "types": "./dist/open-forms.d.ts",
+      "import": "./src/forms/element.js",
+      "require": "./dist/open-forms.js",
+      "default": "./dist/open-forms.js"
+    },
+    "./store": {
+      "types": "./dist/open-store.d.ts",
+      "import": "./src/store/element.js",
+      "require": "./dist/open-store.js",
+      "default": "./dist/open-store.js"
+    },
+    "./blog": {
+      "types": "./dist/open-blog.d.ts",
+      "import": "./src/blog/element.js",
+      "require": "./dist/open-blog.js",
+      "default": "./dist/open-blog.js"
+    },
+    "./events": {
+      "types": "./dist/open-events.d.ts",
+      "import": "./src/events/element.js",
+      "require": "./dist/open-events.js",
+      "default": "./dist/open-events.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node tests/run-all.js"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "zero-dependencies",
+    "open-suite",
+    "open-book",
+    "open-forms",
+    "open-store",
+    "open-blog",
+    "open-events",
+    "booking",
+    "typeform-alternative",
+    "shopify-alternative",
+    "wordpress-alternative",
+    "eventbrite-alternative",
+    "micro-libraries",
+    "shadow-dom"
+  ],
+  "author": "OpenSuite Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opensource-web-suite/open-suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/opensource-web-suite/open-suite/issues"
+  },
+  "homepage": "https://github.com/opensource-web-suite/open-suite#readme",
+  "dependencies": {},
+  "devDependencies": {}
+}
