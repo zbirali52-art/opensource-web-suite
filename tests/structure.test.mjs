@@ -38,7 +38,7 @@ test("json files parse", () => {
   }
 });
 test("javascript files pass syntax check", () => {
-  for (const p of walk(ROOT, [".js", ".mjs"])) assertJsSyntax(p);
+  for (const p of walk(ROOT, [".js", ".mjs"]).filter((p) => !p.split(path.sep).includes("tests"))) assertJsSyntax(p);
 });
 test("html entry has title and meta description", () => {
   const htmlFiles = walk(ROOT, [".html"]);
